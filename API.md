@@ -29,8 +29,26 @@ Call Remote one API，调用远程的一个api方法
  * $port if it's empty the client will random find one on the init config.如果没有指定连接的port，那么自动从配置选一个。如果指定了则使用这个指定port
 
 Result返回结果:
-       Array(
-       )
+    array(3) {
+      ["code"]=> #communicate state
+      int(0)
+      ["msg"]=>
+      string(2) "OK" #error msg 
+      ["data"]=>  #server respone
+      array(4) {
+        ["code"]=>
+        int(0)
+        ["msg"]=>
+        string(2) "OK"
+        ["data"]=>
+        array(1) {
+        ["hehe"]=>
+        string(5) "ohyes"
+       }
+       ["guid"]=>
+       string(32) "93151fa62cb441cd7efcb68158e671ea"
+      }
+    }
 
 ###multiAPI($params, $sync = true, $retry = 0, $ip = "", $port = "")
 Concurrent Call Multi Remote API，调用远程多个API并一起返回结果
