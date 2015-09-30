@@ -1,5 +1,7 @@
 #Dora API Introduce
 
+***
+
 ##Class Client
 ###function __construct()
 init the Client class 初始化class并传递连接配置
@@ -15,6 +17,8 @@ init the Client class 初始化class并传递连接配置
  * it's will random get a IP:Port. when you have't special it.实际使用过程中如果在调用的时候没有指定ip和端口，会随机从配置中找到配置使用。
  * IP:Port will put into blacklist .when the connect fail on the thread 若发现配置连接失败则此配置会被列入黑名单，在此次调用中不会再次使用。
  * Client will clean up the blacklist.when the config "use out" and try again.如果所有配置都被列入黑名单无配置可用，客户端会重新启用黑名单配置进行尝试。
+
+***
 
 ###function singleAPI($name, $param, $sync = true, $retry = 0, $ip = "", $port = "")
 Call Remote one API，调用远程的一个api方法
@@ -52,6 +56,8 @@ Result返回结果:
           }
         }
     
+***
+
 ###multiAPI($params, $sync = true, $retry = 0, $ip = "", $port = "")
 Concurrent Call Multi Remote API，调用远程多个API并一起返回结果
 
