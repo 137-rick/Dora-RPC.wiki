@@ -1,7 +1,9 @@
 #Dora API Introduce
 
-##Client
-###__construct()
+##Class Client
+###function __construct()
+init the Client class 初始化class并传递连接配置
+
     $config = array(
         array("ip" => "127.0.0.1", "port" => 9567),
         array("ip"=>"127.0.0.1","port"=>9567), //you can set more ,the client will random select one,to      increase High availability
@@ -14,11 +16,14 @@
  * IP:Port will put into blacklist .when the connect fail on the thread 若发现配置连接失败则此配置会被列入黑名单，在此次调用中不会再次使用。
  * Client will clean up the blacklist.when the config "use out" and try again.如果所有配置都被列入黑名单无配置可用，客户端会重新启用黑名单配置进行尝试。
 
-###singleAPI($name, $param, $sync = true, $retry = 0, $ip = "", $port = "")
+###function singleAPI($name, $param, $sync = true, $retry = 0, $ip = "", $port = "")
+Call Remote one API，调用远程的一个api方法
 
     $obj->singleAPI("abc", array(234, $i), true, 1);
 
- * $name(string): api name that you want invoke 
- * $param(array("key"=>value)):the parameter you want passed
- * $sync(bool):wait for the result?
- * $retry(int):when the connect fail.retry times
+ * $name(string): api name that you want invoke .要调用的api名字
+ * $param(array("key"=>value)):the parameter you want passed.要传递的参数
+ * $sync(bool):wait for the result?.是否阻塞等待处理结果
+ * $retry(int):when the connect fail.retry times。如果连接失败指定重试多少次
+ * $ip if it's empty the client will random find one on the init config.如果没有指定连接的ip，那么自动从配置选择一个配置。如果指定了则使用这个指定ip
+ * $port if it's empty the client will random find one on the init config.如果没有指定连接的port，那么自动从配置选一个。如果指定了则使用这个指定port
