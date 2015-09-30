@@ -21,6 +21,7 @@ Call Remote one API，调用远程的一个api方法
 
     $result = $obj->singleAPI("abc", array(234, $i), true, 1);
 
+Parameter:
  * $name(string): api name that you want invoke .要调用的api名字
  * $param(array("key"=>value)):the parameter you want passed.要传递的参数
  * $sync(bool):wait for the result?.是否阻塞等待处理结果
@@ -54,4 +55,46 @@ Result返回结果:
 ###multiAPI($params, $sync = true, $retry = 0, $ip = "", $port = "")
 Concurrent Call Multi Remote API，调用远程多个API并一起返回结果
 
+    $data = array(
+        "oak" => array("name" => "oakdf", "param" => array("dsaf" => "321321")),
+        "cd" => array("name" => "oakdfff", "param" => array("codo" => "fds")),
+    );
+    $ret = $obj->multiAPI($data, true, 1);
     
+Parameter:
+ * $params(array): parameter && apiname array，result by parameter key.api名称和参数用数组方式传递，返回的结果会使用传入时的key做为key返回
+ * $sync(bool):waiting for result.是否等待处理结果
+ * $retry(int):retry time,when connect fail.连接失败重试多少次
+ * $ip if it's empty the client will random find one on the init config.如果没有指定连接的ip，那么自动从配置选择一个配置。如果指定了则使用这个指定ip
+ * $port if it's empty the client will random find one on the init config.如果没有指定连接的port，那么自动从配置选一个。如果指定了则使用这个指定port
+
+Result:
+    
+        array(3) {
+          ["code"]=>
+          int(0)
+          ["msg"]=>
+          string(2) "OK"
+          ["data"]=>
+          array(4) {
+            ["code"]=>
+            int(0)
+            ["msg"]=>
+            string(2) "OK"
+            ["data"]=>
+            array(2) {
+              ["cd"]=>
+              array(1) {
+                ["hehe"]=>
+                string(5) "ohyes"
+              }
+              ["oak"]=>
+              array(1) {
+                ["hehe"]=>
+                string(5) "ohyes"
+              }
+            }
+            ["guid"]=>
+            string(32) "347dc1aa8f06ccf9db09b4b1c4340d83"
+          }
+        }
