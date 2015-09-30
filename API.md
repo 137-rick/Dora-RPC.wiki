@@ -14,7 +14,9 @@
  * 若发现配置连接失败则此配置会被列入黑名单，在此次调用中不会再次使用 
  * 如果所有配置都被列入黑名单无配置可用，客户端会重新启用黑名单配置进行尝试。 
 
- * Client use a array for group of config.to improve the High availability. 
+
+ * Client use a array for group of config.to improve the High availability.
  * it's will random get a IP:Port. when you have't special it. 
  * IP:Port will put into blacklist .when the connect fail on the thread 
  * Client will clean up the blacklist.when the config "use out" and try again. 
+
