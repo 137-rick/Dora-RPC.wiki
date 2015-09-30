@@ -19,7 +19,7 @@ init the Client class 初始化class并传递连接配置
 ###function singleAPI($name, $param, $sync = true, $retry = 0, $ip = "", $port = "")
 Call Remote one API，调用远程的一个api方法
 
-    $obj->singleAPI("abc", array(234, $i), true, 1);
+    $result = $obj->singleAPI("abc", array(234, $i), true, 1);
 
  * $name(string): api name that you want invoke .要调用的api名字
  * $param(array("key"=>value)):the parameter you want passed.要传递的参数
@@ -27,3 +27,12 @@ Call Remote one API，调用远程的一个api方法
  * $retry(int):when the connect fail.retry times。如果连接失败指定重试多少次
  * $ip if it's empty the client will random find one on the init config.如果没有指定连接的ip，那么自动从配置选择一个配置。如果指定了则使用这个指定ip
  * $port if it's empty the client will random find one on the init config.如果没有指定连接的port，那么自动从配置选一个。如果指定了则使用这个指定port
+
+Result返回结果:
+       Array(
+       )
+
+###multiAPI($params, $sync = true, $retry = 0, $ip = "", $port = "")
+Concurrent Call Multi Remote API，调用远程多个API并一起返回结果
+
+    
