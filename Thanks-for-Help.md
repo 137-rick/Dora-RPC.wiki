@@ -1,1 +1,1 @@
-GITHUB: https://github.com/ppanphper Report the GroupClient and Server bug
+GITHUB: https://github.com/ppanphper Report the GroupClient and Server bug ,add auto decide server ip function
